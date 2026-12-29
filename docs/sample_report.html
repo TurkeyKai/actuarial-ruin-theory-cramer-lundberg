@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Actuarial Ruin Theory & Reinsurance Surplus Lab</title>
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --card: #fffdf8;
+    --ink: #241f1a;
+    --muted: #6c6258;
+    --accent: #b85d2b;
+    --accent2: #2d6a4f;
+    --border: #e6dccf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 18px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px; margin-bottom: 24px;
+  }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
+    color: var(--accent); font-weight: 700;
+  }
+  h1 { margin: 6px 0 8px; font-size: 30px; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px; margin: 22px 0;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+  .kpi .note { font-size: 12px; color: var(--accent2); margin-top: 2px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; margin-bottom: 20px;
+  }
+  h2 { margin: 0 0 12px; font-size: 19px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .memo {
+    white-space: pre-wrap; background: #f6efe4; padding: 16px;
+    border-left: 4px solid var(--accent); border-radius: 8px; font-size: 14px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Actuarial Risk Theory · Cramer-Lundberg + Panjer Recursion</div>
+    <h1>Actuarial Ruin Theory & Reinsurance Surplus Lab</h1>
+    <p class="sub">Lundberg adjustment coefficient, exact & bounded ruin probabilities, Panjer aggregate claims, and XoL reinsurance impact.</p>
+  </header>
+  <section class="kpis"><div class="kpi"><div class="lbl">Adjustment Coeff R (Exp)</div><div class="val">0.00400</div><div class="note">&theta;=25%, E[X]=50</div></div><div class="kpi"><div class="lbl">Adjustment Coeff R (Gamma)</div><div class="val">0.00547</div><div class="note">Lower variance -> larger R</div></div><div class="kpi"><div class="lbl">Exact Ruin @ u=500</div><div class="val">10.83%</div><div class="note">Bound 13.53%</div></div><div class="kpi"><div class="lbl">5Y XoL Ruin @ u=500</div><div class="val">5.33%</div><div class="note">Gross 5Y: 9.67%</div></div></section>
+  
+  <div class="card">
+    <h2>Ruin Probability Decay vs Initial Surplus u</h2>
+    <svg viewBox="0 0 860 260" width="100%" style="background:#f9f4eb;border-radius:10px"><polyline fill="none" stroke="#9e9082" stroke-width="2" stroke-dasharray="5,4" points="58.0,22.0 135.6,88.6 213.2,133.2 329.6,174.2 446.0,196.7 640.0,213.9 834.0,220.3"/><polyline fill="none" stroke="#b85d2b" stroke-width="3" points="58.0,62.4 135.6,115.7 213.2,151.4 329.6,184.1 446.0,202.1 640.0,216.0 834.0,221.0"/><polyline fill="none" stroke="#2d6a4f" stroke-width="3" points="58.0,60.0 135.6,126.7 213.2,168.4 329.6,198.1 446.0,213.2 640.0,223.0 834.0,222.6"/><line x1="58" y1="224" x2="834" y2="224" stroke="#cbbba7" stroke-width="1.5"/><text x="826" y="34" text-anchor="end" font-size="12" fill="#6c6258">Dashed: Lundberg Bound e^(-Ru)</text><text x="826" y="52" text-anchor="end" font-size="12" font-weight="700" fill="#b85d2b">Terracotta: Exact Infinite Ruin &psi;(u)</text><text x="826" y="70" text-anchor="end" font-size="12" font-weight="700" fill="#2d6a4f">Forest: 5-Year XoL Reinsured Ruin</text></svg>
+  </div>
+  <div class="card">
+    <h2>Surplus Sensitivity Table (Gross vs Excess-of-Loss Retention M=120)</h2>
+    <table>
+      <tr><th>Initial Surplus u</th><th>Lundberg Bound</th><th>Exact &psi;(u)</th><th>Gross 5Y MC</th><th>XoL Reinsured 5Y MC</th></tr>
+      <tr><td>0</td><td>100.00%</td><td>80.00%</td><td>79.50%</td><td><b>81.17%</b></td></tr><tr><td>100</td><td>67.03%</td><td>53.63%</td><td>52.00%</td><td><b>48.17%</b></td></tr><tr><td>200</td><td>44.93%</td><td>35.95%</td><td>34.00%</td><td><b>27.50%</b></td></tr><tr><td>350</td><td>24.66%</td><td>19.73%</td><td>18.17%</td><td><b>12.83%</b></td></tr><tr><td>500</td><td>13.53%</td><td>10.83%</td><td>9.67%</td><td><b>5.33%</b></td></tr><tr><td>750</td><td>4.98%</td><td>3.98%</td><td>2.83%</td><td><b>0.50%</b></td></tr><tr><td>1000</td><td>1.83%</td><td>1.47%</td><td>2.00%</td><td><b>0.67%</b></td></tr>
+    </table>
+  </div>
+
+  <footer>Generated with zero-dependency Python · Kai Teng (TurkeyKai) Quantitative &amp; Actuarial Portfolio</footer>
+</div>
+</body>
+</html>
